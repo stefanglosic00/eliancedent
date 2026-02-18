@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eliance Dent - Clinică dentară modernă în București.">
+  <title>Eliance Dent - Clinică dentară modernă</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+      /* --- Global & Utilities --- */
+      :root {
+          --section-spacing: 100px;
+          --modal-bg: #fff;
+          --modal-overlay: rgba(0,0,0,0.85);
+          --accent-color: #C4A470; /* Example Gold Accent */
+      }
+      .section { padding: var(--section-spacing) 0; }
+      .container { width: 90%; max-width: 1280px; margin: 0 auto; }
+      img { max-width: 100%; height: auto; display: block; }
+      
+      /* --- HERO REDESIGN (Background Image) --- */
+      .hero {
+          position: relative;
+          min-height: 90vh; /* Full viewport height */
+          display: flex;
+          align-items: center;
+          background-image: url('assets/images/eliance/NED4413-Enhanced-NR-1536x1022.jpg');
+          background-size: cover;
+          background-position: center;
+          color: #fff; /* White text for contrast */
+      }
+      /* Dark Overlay to make text readable */
+      .hero::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; width: 100%; height: 100%;
+          background: rgba(0, 0, 0, 0.6); /* Adjust opacity as needed */
+          z-index: 1;
+      }
+      .hero__container {
+          position: relative;
+          z-index: 2; /* Bring content above overlay */
+          display: grid;
+          grid-template-columns: 1fr; /* Full width content */
+      }
+      .hero__content { max-width: 800px; }
+      .hero__title { color: #fff; font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; }
+      .hero__subtitle { color: rgba(255,255,255,0.9); font-size: 1.1rem; max-width: 600px; margin-bottom: 2.5rem; }
+      .hero__image-wrapper { display: none; } /* Hide the old separate image */
+
+      /* --- SERVICES REDESIGN (List on Left, Details on Right) --- */
+      .services__grid {
+          display: grid;
+          grid-template-columns: 1fr 1.2fr; 
+          gap: 4rem;
+          align-items: start;
+      }
+      .services__list {
+          display: flex;
+          flex-direction: column;
+          border-left: 1px solid #eee;
+      }
+      .services__list-item {
+          text-align: left;
+          background: none;
+          border: none;
+          padding: 1.5rem 2rem;
+          cursor: pointer;
+          border-left: 3px solid transparent;
+          transition: all 0.3s ease;
+          margin-left: -2px; /* Pull border onto the line */
+      }
+      .services__list-item:hover { background: #f9f9f9; color: var(--accent-color); }
+      .services__list-item--active {
+          border-left-color: var(--accent-color);
+          background: #f9f9f9;
+          font-weight: 600;
+      }
+       .services__item-header { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+       .services__item-title { font-size: 1.1rem; color: #0B0B0C; }
+      
+      .services__feature {
+          background: #f9f9f9;
+          border-radius: 12px;
+          overflow: hidden;
+          position: sticky;
+          top: 100px; /* Sticks while scrolling */
+      }
+      .services__feature-image { height: 350px; overflow: hidden; }
+      .services__feature-image img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s ease; }
+       .services__feature-content { padding: 2.5rem; color: #0B0B0C; }
+       .services__feature-label { color: #0B0B0C; font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+       .services__feature-list { list-style: none; margin: 1.5rem 0; padding: 0; color: #333; }
+      .services__feature-list li { margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative; }
+      .services__feature-list li::before { content: "•"; color: var(--accent-color); position: absolute; left: 0; font-weight: bold; }
+
+      /* --- PRICES REDESIGN (List on Left, Table on Right) --- */
+      .prices__grid {
+          display: grid;
+          grid-template-columns: 1fr 1.8fr;
+          gap: 4rem;
+          align-items: start;
+          margin-top: 2.5rem;
+      }
+      .prices__list {
+          display: flex;
+          flex-direction: column;
+          border-left: 1px solid #eee;
+      }
+      .prices__list-item {
+          text-align: left;
+          background: none;
+          border: none;
+          padding: 1.25rem 2rem;
+          cursor: pointer;
+          border-left: 3px solid transparent;
+          transition: all 0.3s ease;
+          margin-left: -2px;
+      }
+      .prices__list-item:hover { background: #f9f9f9; color: var(--accent-color); }
+      .prices__list-item--active {
+          border-left-color: var(--accent-color);
+          background: #f9f9f9;
+          font-weight: 600;
+      }
+      .prices__item-header { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+      .prices__item-title { font-size: 1.05rem; color: #0B0B0C; }
+
+      .prices__desktop-list { display: flex; flex-direction: column; }
+
+      /* --- GALLERY (Click to Open) --- */
+      .gallery__grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5rem;
+          margin-top: 3rem;
+      }
+      .gallery__item {
+          aspect-ratio: 4/3;
+          border-radius: 8px;
+          overflow: hidden;
+          cursor: zoom-in;
+          position: relative;
+      }
+      .gallery__item img {
+          width: 100%; height: 100%; object-fit: cover;
+          transition: transform 0.5s ease;
+      }
+      .gallery__item:hover img { transform: scale(1.05); }
+
+      /* --- TEAM CARDS (Polished Look) --- */
+      .team__grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2rem;
+          margin-top: 4rem;
+      }
+      .team-card {
+          cursor: pointer;
+          transition: all 0.3s ease;
+          background: #fff;
+          border-radius: 12px; /* Softer corners */
+          padding: 1rem;      /* Inner spacing */
+          border: 1px solid transparent;
+      }
+      .team-card:hover { 
+          transform: translateY(-5px); 
+          box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+          border-color: #eee;
+      }
+      .team-card__image-wrapper {
+          width: 100%;
+          aspect-ratio: 3/4; 
+          border-radius: 8px; /* Slightly less rounded than card */
+          overflow: hidden;
+          margin-bottom: 1.2rem;
+          background-color: #f4f4f4;
+      }
+      .team-card__image-wrapper img {
+          width: 100%; height: 100%; object-fit: cover;
+          filter: grayscale(20%); /* Artistic touch */
+          transition: 0.3s;
+      }
+      .team-card:hover .team-card__image-wrapper img { filter: grayscale(0%); }
+      .team-card__name { font-size: 1.15rem; margin-bottom: 0.25rem; font-weight: 600; color: #0B0B0C; }
+      .team-card__role { color: #666; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+
+      /* --- CONTACT ALIGNMENT --- */
+      .merged-contact-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: stretch; /* Both columns same height */
+      }
+      /* Ensure the form container doesn't have extra margin pushing it down */
+      .contact__form-wrapper { margin-top: 0; } 
+
+      /* --- MODALS (Fixed Centering & Scroll) --- */
+      dialog {
+          border: none;
+          border-radius: 8px;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+          padding: 0;
+          overflow: hidden;
+          /* Fixed centering trick for <dialog> */
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          margin: 0; /* Remove default auto margins */
+          max-width: 90vw;
+          max-height: 90vh;
+      }
+      dialog::backdrop { background: var(--modal-overlay); backdrop-filter: blur(5px); }
+      
+      /* Team Modal Specifics */
+      #team-modal { width: 900px; border-radius: 16px; }
+      .modal-wrapper { display: grid; grid-template-columns: 2fr 3fr; background: #fff; height: 100%; max-height: 90vh; }
+      .modal-image-container { height: 100%; background: #f0f0f0; }
+      .modal-image-container img { width: 100%; height: 100%; object-fit: cover; }
+      .modal-content { padding: 3rem; position: relative; overflow-y: auto; }
+      
+      /* Gallery Modal Specifics (With Nav Buttons) */
+      #gallery-modal { 
+          background: transparent; 
+          box-shadow: none; 
+          border-radius: 0; 
+          overflow: visible;
+          /* Reset centering for this one if needed, but fixed usually works best */
+      }
+      #gallery-modal img { 
+          max-height: 85vh; 
+          max-width: 85vw; 
+          border-radius: 4px; 
+          box-shadow: 0 10px 40px rgba(0,0,0,0.5); 
+          display: block;
+          margin: 0 auto;
+      }
+      
+      .close-modal-btn {
+          position: absolute; top: 1rem; right: 1rem;
+          background: rgba(255,255,255,0.8); border: none; border-radius: 50%;
+          width: 36px; height: 36px; cursor: pointer; font-size: 1.2rem;
+          display: flex; align-items: center; justify-content: center;
+          transition: 0.2s; z-index: 20;
+      }
+      .close-modal-btn:hover { background: #fff; transform: scale(1.1); }
+
+      /* Gallery Navigation Buttons */
+      .gallery-nav-btn {
+          position: fixed; /* Fixed relative to screen */
+          top: 50%;
+          transform: translateY(-50%);
+          background: rgba(255, 255, 255, 0.2);
+          color: white;
+          border: none;
+          border-radius: 50%;
+          width: 50px;
+          height: 50px;
+          font-size: 1.5rem;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: background 0.3s;
+          z-index: 20;
+      }
+      .gallery-nav-btn:hover { background: rgba(255, 255, 255, 0.5); }
+      .gallery-prev { left: 20px; }
+      .gallery-next { right: 20px; }
+
+      /* Mobile adjustment for modals */
+      @media (max-width: 968px) {
+          #team-modal { width: 95vw; height: 80vh; }
+          .modal-wrapper { grid-template-columns: 1fr; grid-template-rows: 250px 1fr; }
+          .modal-image-container { height: 100%; }
+          .gallery-nav-btn { width: 40px; height: 40px; font-size: 1.2rem; }
+          .services__grid, .prices__grid, .merged-contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+          .services__feature { position: static; margin-top: 2rem; }
+          .hero { min-height: 60vh; text-align: center; }
+          .hero__container { justify-items: center; }
+      }
+      @media (max-width: 600px) {
+          .gallery__grid, .team__grid { grid-template-columns: 1fr; }
+      }
+
+      /* --- HAMBURGER MENU (Mobile) --- */
+      .header__menu-toggle {
+          display: none;
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 0.5rem;
+          z-index: 1001;
+      }
+      .header__menu-icon {
+          display: block;
+          width: 24px;
+          height: 2px;
+          background: #000;
+          position: relative;
+          transition: background 0.2s;
+      }
+      .header__menu-icon::before,
+      .header__menu-icon::after {
+          content: '';
+          position: absolute;
+          width: 24px;
+          height: 2px;
+          background: #000;
+          left: 0;
+          transition: transform 0.2s;
+      }
+      .header__menu-icon::before { top: -7px; }
+      .header__menu-icon::after { top: 7px; }
+      
+      /* Hamburger active state (X) */
+      .header__menu-toggle--active .header__menu-icon { background: transparent; }
+      .header__menu-toggle--active .header__menu-icon::before { transform: rotate(45deg) translate(5px, 5px); }
+      .header__menu-toggle--active .header__menu-icon::after { transform: rotate(-45deg) translate(5px, -5px); }
+
+      /* Mobile Menu */
+      .mobile-menu {
+          position: fixed;
+          top: 0;
+          right: -100%;
+          width: 280px;
+          height: 100vh;
+          background: #fff;
+          z-index: 1000;
+          padding: 5rem 2rem 2rem;
+          transition: right 0.3s ease;
+          box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+      }
+      .mobile-menu--open { right: 0; }
+      
+      .mobile-menu__nav-list {
+          list-style: none;
+          padding: 0;
+          margin: 0 0 2rem;
+      }
+      .mobile-menu__nav-link {
+          display: block;
+          padding: 1rem 0;
+          font-size: 1.1rem;
+          color: #000;
+          text-decoration: none;
+          border-bottom: 1px solid #eee;
+      }
+      .mobile-menu__cta {
+          display: block;
+          text-align: center;
+          padding: 1rem;
+      }
+
+      /* Mobile Menu Overlay */
+      .mobile-menu-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0,0,0,0.5);
+          z-index: 999;
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity 0.3s, visibility 0.3s;
+      }
+      .mobile-menu-overlay--visible {
+          opacity: 1;
+          visibility: visible;
+      }
+
+      /* Show hamburger on mobile */
+      @media (max-width: 768px) {
+          .header__menu-toggle { display: block; align-self: center; }
+          .header__nav { display: none; }
+          .header__actions { display: none; }
+          .header__container { align-items: center; }
+      }
+  
+      /* --- Mobile fixes: team modal scroll & contact layout --- */
+      @media (max-width: 767px) {
+          /* Team modal: make entire content scrollable (including image) */
+          #team-modal { width: 92vw; }
+          .modal-wrapper {
+              display: flex !important;
+              flex-direction: column !important;
+              max-height: 90vh !important;
+              overflow-y: auto !important;
+          }
+          .modal-image-container {
+              height: auto !important;
+              max-height: none !important;
+          }
+          .modal-image-container img {
+              width: 100% !important;
+              height: auto !important;
+              object-fit: contain !important;
+          }
+          .modal-content {
+              padding: 1.25rem !important;
+              overflow: visible !important;
+          }
+
+          /* Contact: keep cards within viewport */
+          .merged-contact-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+          .contact-left-col, .contact__form-wrapper { padding: 1.5rem !important; }
+          .contact-info-grid { grid-template-columns: 1fr !important; }
+      }
+
+      /* Footer: detailed layout */
+      .footer__container--detailed {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          align-items: start;
+      }
+      .footer__brand-top { display: flex; align-items: baseline; gap: 0.75rem; }
+      .footer__logo { width: 38px; height: 38px; }
+      .footer__brand-text { font-family: var(--font-display); letter-spacing: var(--tracking-tighter2); }
+      .footer__brand-name { font-size: 1.25rem; color: #fff; }
+      .footer__brand-suffix { font-size: 0.75rem; letter-spacing: 0.22em; color: rgba(255,255,255,0.65); margin-left: 0.25rem; }
+      .footer__brand-desc { color: rgba(255,255,255,0.7); max-width: 52ch; margin-top: 0.75rem; line-height: 1.7; }
+
+      .footer__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+      .footer__col-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(255,255,255,0.6); margin-bottom: 0.75rem; }
+      .footer__link { display: inline-flex; color: rgba(255,255,255,0.75); padding: 0.25rem 0; }
+      .footer__link:hover { color: #fff; }
+      .footer__text { color: rgba(255,255,255,0.65); padding: 0.25rem 0; }
+
+      .footer__bottom {
+          margin-top: 2rem;
+          padding-top: 1.25rem;
+          border-top: 1px solid rgba(255,255,255,0.12);
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+          align-items: flex-start;
+      }
+      .footer__poweredby-link { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.7); }
+      .footer__poweredby-link:hover { color: #fff; }
+      .footer__poweredby-logo { height: 18px; width: auto; opacity: 0.9; }
+      .footer__poweredby-text { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+      /* Hero brand */
+      .hero__brand { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+      .hero__brand-logo { width: 44px; height: 44px; }
+      .hero__brand-text { font-family: var(--font-display); letter-spacing: var(--tracking-tighter2); }
+      .hero__brand-name { font-size: 1.5rem; color: #fff; }
+      .hero__brand-suffix { font-size: 0.75rem; letter-spacing: 0.22em; color: rgba(255,255,255,0.75); margin-left: 0.25rem; }
+
+      @media (min-width: 768px) {
+          .footer__container--detailed { grid-template-columns: 1.2fr 1.8fr; gap: 3rem; }
+          .footer__cols { grid-template-columns: repeat(4, 1fr); }
+          .footer__bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+      }
+
+  
+      /* --- MOBILE DROPDOWNS: show only dropdown on mobile, only lists/tabs on desktop --- */
+      .services__dropdown-toggle,
+      .services__dropdown-menu,
+      .prices__dropdown-toggle,
+      .prices__dropdown-menu { display: none; }
+
+      .services__desktop-list { display: flex; flex-direction: column; }
+
+      @media (max-width: 900px) {
+        /* Services: hide desktop list, use dropdown */
+        .services__desktop-list { display: none; }
+
+        .services__dropdown-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          padding: 1rem 1.25rem;
+          border: 1px solid #e6e6e6;
+          border-radius: 12px;
+          background: #fff;
+          cursor: pointer;
+          font-weight: 600;
+          color: #0B0B0C;
+          margin-bottom: 0.75rem;
+        }
+        .services__dropdown-toggle::after {
+          content: "▾";
+          font-size: 0.9rem;
+          opacity: 0.7;
+        }
+        .services__dropdown-toggle.services__dropdown-toggle--active::after {
+          content: "▴";
+        }
+
+        .services__dropdown-menu { display: none; }
+        .services__dropdown-menu.services__dropdown-menu--open {
+          display: block;
+          border: 1px solid #e6e6e6;
+          border-radius: 12px;
+          overflow: hidden;
+          background: #fff;
+          margin-bottom: 1rem;
+        }
+        .services__dropdown-menu .services__list-item {
+          width: 100%;
+          padding: 1rem 1.25rem;
+          margin: 0;
+          border-left: none;
+          border-top: 1px solid #f0f0f0;
+        }
+        .services__dropdown-menu .services__list-item:first-child { border-top: none; }
+
+        /* Prices: hide desktop list, use dropdown */
+        .prices__desktop-list { display: none; }
+
+        .prices__dropdown-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          padding: 0.9rem 1.1rem;
+          border: 1px solid #e6e6e6;
+          border-radius: 999px;
+          background: #fff;
+          cursor: pointer;
+          font-weight: 600;
+          color: #0B0B0C;
+          margin-bottom: 0.75rem;
+        }
+        .prices__dropdown-toggle::after { content: "▾"; opacity: 0.7; }
+        .prices__dropdown-toggle.prices__dropdown-toggle--active::after { content: "▴"; }
+
+        .prices__dropdown-menu { display: none; }
+        .prices__dropdown-menu.prices__dropdown-menu--open {
+          display: block;
+          border: 1px solid #e6e6e6;
+          border-radius: 16px;
+          overflow: hidden;
+          background: #fff;
+          width: 100%;
+        }
+        .prices__dropdown-item {
+          width: 100%;
+          text-align: left;
+          padding: 0.9rem 1.1rem;
+          border: none;
+          border-top: 1px solid #f0f0f0;
+          background: #fff;
+          cursor: pointer;
+          color: #0B0B0C;
+          font-weight: 500;
+        }
+        .prices__dropdown-item:first-child { border-top: none; }
+        .prices__dropdown-item.prices__dropdown-item--active { background: #f5f5f5; font-weight: 700; }
+      }
+
+</style>
+</head>
+<body>
+
+  <!-- Promo Bar -->
+  <div class="promo-bar">
+    <div class="promo-bar__container">
+      <!-- Desktop/Tablet Content -->
+      <div class="promo-bar__desktop">
+        <span class="promo-bar__text">Concept demo &bull; Con&#355;inut orientativ &bull; Dezvoltat de sky.ro &bull; <a href="mailto:dan.trifan@sky.ro">dan.trifan@sky.ro</a> &bull; <a href="tel:+40720088880">+4 0720 088 880</a></span>
+        <a class="promo-bar__cta" href="https://wa.me/40720088880">WhatsApp</a>
+      </div>
+      <!-- Mobile Content -->
+      <div class="promo-bar__mobile">
+        <div class="promo-bar__left">Concept demo</div>
+        <div class="promo-bar__center">Dezvoltat de sky.ro</div>
+        <div class="promo-bar__right"><a href="tel:+40720088880">+4 0720 088 880</a></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header__container container">
+      <a href="#top" class="header__logo" aria-label="Eliance Dent - Acasă">
+        <img class="header__logo-img" src="assets/images/logo.png" alt="Eliance Dent logo">
+        <span class="header__logo-text">Eliance</span><span class="header__logo-suffix">DENT</span>
+      </a>
+      <button class="header__menu-toggle" aria-label="Deschide meniul" aria-expanded="false">
+        <span class="header__menu-icon"></span>
+      </button>
+      <nav class="header__nav" aria-label="Navigare principală">
+        <ul class="header__nav-list">
+          <li><a href="#top" class="header__nav-link" style="color: #0B0B0C;">Acasă</a></li>
+          <li><a href="#servicii" class="header__nav-link" style="color: #0B0B0C;">Servicii</a></li>
+          <li><a href="#preturi" class="header__nav-link" style="color: #0B0B0C;">Prețuri</a></li>
+          <li><a href="#clinica" class="header__nav-link" style="color: #0B0B0C;">Clinica</a></li>
+          <li><a href="#echipa" class="header__nav-link" style="color: #0B0B0C;">Echipa</a></li>
+          <li><a href="#contact" class="header__nav-link" style="color: #0B0B0C;">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="#contact" class="btn btn--secondary header__cta" style="color: #0B0B0C; border-color: #0B0B0C;">Programare</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay"></div>
+  
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" aria-label="Meniu mobil">
+    <ul class="mobile-menu__nav-list">
+      <li><a href="#top" class="mobile-menu__nav-link" style="color: #0B0B0C;">Acasă</a></li>
+      <li><a href="#servicii" class="mobile-menu__nav-link" style="color: #0B0B0C;">Servicii</a></li>
+      <li><a href="#preturi" class="mobile-menu__nav-link" style="color: #0B0B0C;">Prețuri</a></li>
+      <li><a href="#clinica" class="mobile-menu__nav-link" style="color: #0B0B0C;">Clinica</a></li>
+      <li><a href="#echipa" class="mobile-menu__nav-link" style="color: #0B0B0C;">Echipa</a></li>
+      <li><a href="#contact" class="mobile-menu__nav-link" style="color: #0B0B0C;">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn--primary mobile-menu__cta">Programare</a>
+  </nav>
+
+  <main id="main-content">
+    
+    <section class="hero" id="top">
+      <div class="container hero__container">
+        <div class="hero__content">
+          
+
+<div class="hero__badge" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3); color: #fff;"><span>Clinică dentară modernă</span></div>
+          <h1 class="hero__title">Medici specialiști.<br>Tratamente precise.</h1>
+          <p class="hero__subtitle">Experiență premium într-un spațiu minimalist. Plan de tratament clar, opțiuni complete și programări rapide.</p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary" style="background: #fff; color: #000; border: none;">Programează-te</a>
+            <a href="#preturi" class="btn btn--secondary" style="border-color: rgba(255,255,255,0.5); color: #000; background: #fff;">Vezi prețuri</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section" id="servicii">
+      <div class="container">
+        <div class="services__header" style="margin-bottom: 3rem;">
+            <span class="services__label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666;">SERVICII</span>
+            <h2 class="services__title" style="font-size: 2rem; color: #0B0B0C; margin-top: 0.5rem;">Tot ce ai nevoie, într-un singur loc.</h2>
+        </div>
+        
+        <div class="services__grid">
+          <div class="services__list" role="tablist">
+             <!-- Mobile Dropdown Toggle -->
+             <button class="services__dropdown-toggle" aria-expanded="false">
+                <span id="services-dropdown-label">Consultații</span>
+             </button>
+             <!-- Mobile Dropdown Menu -->
+             <div class="services__dropdown-menu">
+                <button class="services__list-item services__list-item--active" role="tab" data-index="0">
+                   <div class="services__item-header">
+                      <div class="services__item-title">Consultații</div>
+                   </div>
+                </button>
+                <button class="services__list-item" role="tab" data-index="1">
+                   <div class="services__item-header">
+                      <div class="services__item-title">Profilaxie</div>
+                   </div>
+                </button>
+                <button class="services__list-item" role="tab" data-index="2">
+                   <div class="services__item-header">
+                      <div class="services__item-title">Obturații</div>
+                   </div>
+                </button>
+                <button class="services__list-item" role="tab" data-index="3">
+                   <div class="services__item-header">
+                      <div class="services__item-title">Endodonție</div>
+                   </div>
+                </button>
+                <button class="services__list-item" role="tab" data-index="4">
+                   <div class="services__item-header">
+                      <div class="services__item-title">Parodontologie</div>
+                   </div>
+                </button>
+                <button class="services__list-item" role="tab" data-index="5">
+                   <div class="services__item-header">
+                      <div class="services__item-title">Chirurgie</div>
+                   </div>
+                </button>
+                <button class="services__list-item" role="tab" data-index="6">
+                   <div class="services__item-header">
+                      <div class="services__item-title">Implantologie</div>
+                   </div>
+                </button>
+                <button class="services__list-item" role="tab" data-index="7">
+                   <div class="services__item-header">
+                      <div class="services__item-title">Protetică</div>
+                   </div>
+                </button>
+             </div>
+             <!-- Desktop List Items -->
+             <div class="services__desktop-list">
+             <button class="services__list-item services__list-item--active" role="tab" data-index="0">
+                <div class="services__item-header">
+                   <div class="services__item-title">Consultații</div>
+                   <span class="services__item-icon">→</span>
+                </div>
+             </button>
+             <button class="services__list-item" role="tab" data-index="1">
+                <div class="services__item-header">
+                   <div class="services__item-title">Profilaxie</div>
+                   <span class="services__item-icon">→</span>
+                </div>
+             </button>
+             <button class="services__list-item" role="tab" data-index="2">
+                <div class="services__item-header">
+                   <div class="services__item-title">Obturații</div>
+                   <span class="services__item-icon">→</span>
+                </div>
+             </button>
+             <button class="services__list-item" role="tab" data-index="3">
+                <div class="services__item-header">
+                   <div class="services__item-title">Endodonție</div>
+                   <span class="services__item-icon">→</span>
+                </div>
+             </button>
+             <button class="services__list-item" role="tab" data-index="4">
+                <div class="services__item-header">
+                   <div class="services__item-title">Parodontologie</div>
+                   <span class="services__item-icon">→</span>
+                </div>
+             </button>
+             <button class="services__list-item" role="tab" data-index="5">
+                <div class="services__item-header">
+                   <div class="services__item-title">Chirurgie</div>
+                   <span class="services__item-icon">→</span>
+                </div>
+             </button>
+             <button class="services__list-item" role="tab" data-index="6">
+                <div class="services__item-header">
+                   <div class="services__item-title">Implantologie</div>
+                   <span class="services__item-icon">→</span>
+                </div>
+             </button>
+             <button class="services__list-item" role="tab" data-index="7">
+                <div class="services__item-header">
+                   <div class="services__item-title">Protetică</div>
+                   <span class="services__item-icon">→</span>
+                </div>
+             </button>
+             
+             </div>
+             <div style="padding: 2rem 2rem 0;">
+                <a href="#preturi" class="btn btn--secondary" style="width: 100%; text-align: center;">Vezi lista de prețuri</a>
+             </div>
+          </div>
+
+          <div class="services__feature">
+            <div class="services__feature-image">
+              <img src="assets/images/eliance/NED2902-2048x1363.jpg" alt="Service Detail" id="service-image" loading="lazy">
+            </div>
+            <div class="services__feature-content">
+              <h3 class="services__feature-label" id="service-label">Consultații</h3>
+              <ul class="services__feature-list" id="service-bullets">
+                 </ul>
+              <a href="#contact" class="services__feature-link" style="color: var(--accent-color); font-weight: bold; text-decoration: none;">Programează-te acum →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery section section--alt" id="clinica">
+      <div class="container">
+        <div class="gallery__header-flex">
+          <div>
+            <span class="gallery__label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666;">CLINICA</span>
+            <h2 class="gallery__title" style="font-size: 2rem; color: #0B0B0C; margin-top: 0.5rem;">Spațiu calm. Experiență plăcută.</h2>
+          </div>
+          
+        </div>
+        
+        <div class="gallery__grid">
+          <div class="gallery__item">
+            <img src="assets/images/eliance/IMG_7526-1229x1536.jpeg" alt="Clinica 1" loading="lazy">
+          </div>
+          <div class="gallery__item">
+             <img src="assets/images/eliance/NED2990-2048x1363.jpg" alt="Clinica 2" loading="lazy">
+          </div>
+          <div class="gallery__item">
+             <img src="assets/images/eliance/IMG_7556-1229x1536.jpeg" alt="Clinica 3" loading="lazy">
+          </div>
+          <div class="gallery__item">
+             <img src="assets/images/eliance/IMG_7540-1229x1536.jpeg" alt="Clinica 4" loading="lazy">
+          </div>
+          <div class="gallery__item">
+             <img src="assets/images/eliance/IMG_7566-1-1229x1536.jpeg" alt="Clinica 5" loading="lazy">
+          </div>
+          <div class="gallery__item">
+             <img src="assets/images/eliance/DSC_2210-1-2048x1365.jpg" alt="Clinica 6" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team section" id="echipa">
+      <div class="container">
+        <div class="team__header-flex">
+          <div>
+            <span class="team__label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666;">ECHIPA</span>
+            <h2 class="team__title" style="font-size: 2rem; color: #0B0B0C; margin-top: 0.5rem;">Oameni buni. Lucru curat.</h2>
+          </div>
+          <p class="team__subtitle" style="color: #666;">Apasă pe cardul unui medic pentru a vedea detalii complete.</p>
+        </div>
+        
+        <div class="team__grid">
+            <article class="team-card"
+                     data-name="Dr. Claudia Zaharia"
+                     data-role="Fondator Eliance Dent; Medic stomatolog"
+                     data-bio="Dr. Claudia Zaharia este fondatorul clinicii Eliance Dent, o clinică stomatologică modernă creată din dorința de a oferi pacienților servicii dentare de calitate într-un mediu prietenos și profesionist. Cu o viziune clară asupra excelenței în sănătatea dentară, a construit Eliance Dent pe valori de integritate, respect și dedicare față de pacienți. Prin investiții în echipamente de ultimă generație și participarea constantă la cursuri de perfecționare, Dr. Claudia Zaharia asigură că Eliance Dent rămâne la cele mai înalte standarde. Sub conducerea sa, clinica este locul unde pacienții primesc îngrijire personalizată, într-un spațiu sigur și modern."
+                     data-image="assets/images/eliance/claudia.jpg">
+              <div class="team-card__image-wrapper">
+                  <img src="assets/images/eliance/claudia.jpg" alt="Dr. Claudia Zaharia" loading="lazy">
+              </div>
+              <h3 class="team-card__name">Dr. Claudia Zaharia</h3>
+              <div class="team-card__role">Fondator Eliance Dent</div>
+            </article>
+
+            <article class="team-card"
+                     data-name="Dr. Cristiana Marin"
+                     data-role="Specialist stomatologie generală cu practică limitată în endodonție"
+                     data-bio="Am absolvit Facultatea de Medicină Dentară 'Carol Davila' în 2018, iar începând cu anul 2020 mi-am început specializarea în stomatologie generală la Universitatea 'Titu Maiorescu'. În toată această perioadă am descoperit pasiunea pentru endodonție, ramură a stomatologiei ce presupune meticulozitate și atenție la detalii. Îmi place să abordez fiecare caz în parte cu profesionalism și empatie, oferind soluții personalizate pentru salvarea dinților. Timpul liber îmi place să îl dedic familiei și călătoriilor în natură."
+                     data-image="assets/images/eliance/Cristiana.jpg">
+                <div class="team-card__image-wrapper">
+                    <img src="assets/images/eliance/Cristiana.jpg" alt="Dr. Cristiana Marin" loading="lazy">
+                </div>
+                <h3 class="team-card__name">Dr. Cristiana Marin</h3>
+                <div class="team-card__role">Stomatologie Generală</div>
+            </article>
+
+            <article class="team-card"
+                     data-name="Dr. Livia Teslic"
+                     data-role="Specialist protetică dentară"
+                     data-bio="Sunt medic stomatolog cu 6 ani de experiență specializată în îngrijirea dentară pediatrică și în protetică dentară, dedicat furnizării de asistență completă și personalizată pentru copiii de toate vârstele și pentru adulți. Prin expertiză în îngrijirea preventivă, creez o atmosferă confortabilă și plăcută, asigurându-mă că fiecare vizită este o experiență pozitivă. Abordarea mea empatică și orientată către pacient facilitează o comunicare eficientă și relaționare autentică, caracterizată de răbdare și calm în toate interacțiunile. Îmi place să lucrez în cabinetul dentar și mă dedic în totalitate sănătății orale a tuturor pacienților."
+                     data-image="assets/images/eliance/livia.jpg">
+                <div class="team-card__image-wrapper">
+                    <img src="assets/images/eliance/livia.jpg" alt="Dr. Livia Teslic" loading="lazy">
+                </div>
+                <h3 class="team-card__name">Dr. Livia Teslic</h3>
+                <div class="team-card__role">Protetică Dentară</div>
+            </article>
+
+            <article class="team-card"
+                     data-name="Dr. Denisa Mîndruț"
+                     data-role="Medic specialist Ortodonție și Ortopedie Dento-Facială"
+                     data-bio="Am absolvit Facultatea de Medicină Dentară în cadrul UMF 'Carol Davila', București, continuând cu specializarea Ortodonție și Ortopedie Dento-Facială. Sunt specializată în diagnosticarea, prevenirea și tratamentul anomaliilor dento-maxilare. Am urmat numeroase cursuri de specializare și formare continuă, asigurându-mă că pacienții mei beneficiază de tratamente individualizate prin tehnici moderne și eficiente. Cu o abordare personalizată și empatică, mă angajez să creez zâmbete sănătoase, estetice și să ofer îngrijire de înaltă calitate într-un mediu prietenos și confortabil."
+                     data-image="assets/images/eliance/denisa.jpg">
+                <div class="team-card__image-wrapper">
+                    <img src="assets/images/eliance/denisa.jpg" alt="Dr. Denisa Mîndruț" loading="lazy">
+                </div>
+                <h3 class="team-card__name">Dr. Denisa Mîndruț</h3>
+                <div class="team-card__role">Ortodonție</div>
+            </article>
+
+            <article class="team-card"
+                     data-name="Dr. Cătălina Popa"
+                     data-role="Medic stomatolog; Rezident Parodontologie"
+                     data-bio="Sunt absolventă a Facultății de Medicină Dentară 'Carol Davila' București, în prezent rezidentă în cadrul specialității de Parodontologie care m-a pasionat încă din studenție. Cred cu tărie că orice tratament reușit are nevoie de o temelie solidă și durabilă, de aceea am ales ramura parodontologiei pentru a-mi putea ajuta pacienții. Acolo unde există perseverență nu cred că poți greși, mai ales când iubești ceea ce faci."
+                     data-image="assets/images/eliance/catalina.jpg">
+                <div class="team-card__image-wrapper">
+                    <img src="assets/images/eliance/catalina.jpg" alt="Dr. Cătălina Popa" loading="lazy">
+                </div>
+                <h3 class="team-card__name">Dr. Cătălina Popa</h3>
+                <div class="team-card__role">Stomatolog</div>
+            </article>
+
+            <article class="team-card"
+                     data-name="Dr. Iulia Nițescu"
+                     data-role="Medic stomatolog; Medic rezident Ortodonție și Ortopedie Dento-Facială"
+                     data-bio="Absolventă a Facultății de Medicină Dentară 'Carol Davila' București, pasionată de simțul estetic și de funcționalitatea aparatului dentar, îmi dezvolt abilitățile și cunoștințele constant pentru asigurarea celui mai bun act terapeutic. În desfășurarea activității mele, sănătatea și confortul pacienților reprezintă principalele obiective. Prin empatie, considerație și grijă, aspir la înlăturarea fricii de stomatolog, pacientul devenind conștient și motivat. Sunt o persoană dedicată meseriei pe care o practic, iar binele pe care îl aduc în viața pacienților mă împlinește și mă convinge de faptul că sunt omul potrivit la locul potrivit. Împreună suntem o echipă!"
+                     data-image="assets/images/eliance/iulia.jpg">
+                <div class="team-card__image-wrapper">
+                    <img src="assets/images/eliance/iulia.jpg" alt="Dr. Iulia Nițescu" loading="lazy">
+                </div>
+                <h3 class="team-card__name">Dr. Iulia Nițescu</h3>
+                <div class="team-card__role">Stomatolog</div>
+            </article>
+
+            <article class="team-card"
+                     data-name="Dr. Cristina Racoceanu"
+                     data-role="Medic specialist chirurgie dento-alveolară"
+                     data-bio="Am absolvit Facultatea de Medicină Dentară 'Carol Davila' în 2019 și sunt medic specialist chirurgie dento-alveolară. Încă din studenție m-a pasionat domeniul chirurgiei orale, ramură în care am ales să mă dezvolt și să investesc toate resursele pentru a mă perfecționa. Cred în abordarea multidisciplinară a tratamentelor stomatologice pentru ca pacienții să beneficieze de soluții terapeutice realizate la cele mai înalte standarde. Când îți practici meseria cu pasiune și dedicație poți face față oricărei provocări."
+                     data-image="assets/images/eliance/cristina.jpg">
+                <div class="team-card__image-wrapper">
+                    <img src="assets/images/eliance/cristina.jpg" alt="Dr. Cristina Racoceanu" loading="lazy">
+                </div>
+                <h3 class="team-card__name">Dr. Cristina Racoceanu</h3>
+                <div class="team-card__role">Chirurgie</div>
+            </article>
+
+            <article class="team-card"
+                     data-name="Dr. Mihaela Preda"
+                     data-role="Chirurgie"
+                     data-bio="Am absolvit Facultatea de Medicină Dentară 'Carol Davila' în anul 2021, urmând a-mi începe specializarea în chirurgie maxilo-facială, la finele aceluiași an. În toată această perioadă am lucrat pentru desăvârșirea aptitudinilor mele profesionale. Din punctul meu de vedere, un medic trebuie să aibă abilități tehnice excepționale, o înțelegere profundă a anatomiei umane, dar și o capacitate de a comunica eficient cu pacienții și echipa medicală. Consider că în practica mea de zi cu zi reușesc să îmbin toate acestea, aflându-mă într-un proces de perfecționare și continuă învățare."
+                     data-image="assets/images/eliance/mihaela.jpg">
+                <div class="team-card__image-wrapper">
+                    <img src="assets/images/eliance/mihaela.jpg" alt="Dr. Mihaela Preda" loading="lazy">
+                </div>
+                <h3 class="team-card__name">Dr. Mihaela Preda</h3>
+                <div class="team-card__role">Chirurgie</div>
+            </article>
+
+            <article class="team-card"
+                     data-name="Dr. Minodora Matei"
+                     data-role="Medic stomatolog"
+                     data-bio="Sunt absolventă a Facultății de Medicină Dentară 'Carol Davila', din anul 2008. Acest lucru a deschis pentru mine poarta unei lumi provocatoare și interesante. Stomatologia este un domeniu de granițe complexe între artă, medicină, inginerie, iar fiecare caz pe care îl tratez are în el o soluție de tratament specifică. Această abordare permite colaborării medic-pacient să se desfășoare într-o atmosferă de încredere și astfel continuitate în timp. E o provocare și o satisfacție în sine de a răspunde problemelor dentare ale pacienților cu atenție spre detalii și în mod personalizat."
+                     data-image="assets/images/eliance/minodora.png">
+                <div class="team-card__image-wrapper">
+                    <img src="assets/images/eliance/minodora.png" alt="Dr. Minodora Matei" loading="lazy">
+                </div>
+                <h3 class="team-card__name">Dr. Minodora Matei</h3>
+                <div class="team-card__role">Stomatolog</div>
+            </article>
+        </div>
+
+        <div class="team-carousel__dots" aria-label="Navigare medici" hidden></div>
+      </div>
+    </section>
+
+    <section class="prices section section--alt" id="preturi">
+      <div class="container">
+        <div class="prices__header-flex">
+          <div>
+            <span class="prices__label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666;">TARIFE</span>
+            <h2 class="prices__title" style="font-size: 2rem; color: #0B0B0C; margin-top: 0.5rem;">Listă completă de servicii.</h2>
+          </div>
+        </div>
+
+        <div class="prices__grid">
+          <div class="prices__list" role="tablist" aria-label="Categorii tarife">
+            <!-- Mobile Dropdown Toggle -->
+            <button class="prices__dropdown-toggle" aria-expanded="false">
+              <span id="prices-dropdown-label">Consultații</span>
+            </button>
+            <!-- Mobile Dropdown Menu -->
+            <div class="prices__dropdown-menu">
+              <button class="prices__dropdown-item prices__dropdown-item--active" data-tab="consultatii">Consultații</button>
+              <button class="prices__dropdown-item" data-tab="profilaxie">Profilaxie</button>
+              <button class="prices__dropdown-item" data-tab="obturatii">Obturații</button>
+              <button class="prices__dropdown-item" data-tab="endodontie">Endodonție</button>
+              <button class="prices__dropdown-item" data-tab="parodontologie">Parodontologie</button>
+              <button class="prices__dropdown-item" data-tab="chirurgie">Chirurgie</button>
+              <button class="prices__dropdown-item" data-tab="implantologie">Implantologie</button>
+              <button class="prices__dropdown-item" data-tab="protetica">Protetică</button>
+              <button class="prices__dropdown-item" data-tab="pedodontie">Pedodonție</button>
+              <button class="prices__dropdown-item" data-tab="ortodontie">Ortodonție</button>
+              <button class="prices__dropdown-item" data-tab="laser">Laser</button>
+            </div>
+
+            <!-- Desktop List Items (sticky like services) -->
+            <div class="prices__desktop-list">
+              <button class="prices__list-item prices__list-item--active" role="tab" aria-selected="true" data-tab="consultatii">
+                <div class="prices__item-header"><div class="prices__item-title">Consultații</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="profilaxie">
+                <div class="prices__item-header"><div class="prices__item-title">Profilaxie</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="obturatii">
+                <div class="prices__item-header"><div class="prices__item-title">Obturații</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="endodontie">
+                <div class="prices__item-header"><div class="prices__item-title">Endodonție</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="parodontologie">
+                <div class="prices__item-header"><div class="prices__item-title">Parodontologie</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="chirurgie">
+                <div class="prices__item-header"><div class="prices__item-title">Chirurgie</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="implantologie">
+                <div class="prices__item-header"><div class="prices__item-title">Implantologie</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="protetica">
+                <div class="prices__item-header"><div class="prices__item-title">Protetică</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="pedodontie">
+                <div class="prices__item-header"><div class="prices__item-title">Pedodonție</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="ortodontie">
+                <div class="prices__item-header"><div class="prices__item-title">Ortodonție</div><span class="prices__item-icon">→</span></div>
+              </button>
+              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="laser">
+                <div class="prices__item-header"><div class="prices__item-title">Laser</div><span class="prices__item-icon">→</span></div>
+              </button>
+            </div>
+          </div>
+
+          <div class="prices__table" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eee;">
+            <div class="prices__table-header" style="display: flex; justify-content: space-between; padding: 1rem 1.5rem; background: #f9f9f9; border-bottom: 1px solid #eee; font-weight: 600; color: #0B0B0C;">
+              <div>SERVICIU</div>
+              <div class="prices__table-header-price">PREȚ</div>
+            </div>
+            <div class="prices__table-body" id="price-table-body" style="padding: 0 1.5rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+</section>
+
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="merged-contact-grid">
+            
+          <div class="contact-left-col" style="background: #1a1a1a; padding: 3rem; border-radius: 16px; display: flex; flex-direction: column; gap: 2rem;">
+            <div>
+                <span class="contact__label" style="color: rgba(255,255,255,0.7);">CONTACT & PROGRAMARE</span>
+                <h2 class="contact__title" style="color: #fff;">Te așteptăm.</h2>
+                
+            </div>
+
+            <div class="contact__info-card">
+                <div class="contact-info-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div>
+                        <div class="contact__info-card-label" style="color: #fff;">TELEFON</div>
+                        <div class="contact__info-card-value" style="color: #fff; font-weight: bold;">0749 768 848</div>
+                    </div>
+                    <div>
+                        <div class="contact__info-card-label" style="color: #fff;">EMAIL</div>
+                        <div class="contact__info-card-value"><a style="color: #fff; font-weight: bold;">office@eliancedent.com</a></div>
+                    </div>
+                    <div>
+                        <div class="contact__info-card-label" style="color: #fff;">ADRESĂ</div>
+                        <address class="contact__info-card-value" style="color: #fff;">Str. Plantelor, Nr. 22, București</address>
+                    </div>
+                    <div>
+                        <div class="contact__info-card-label" style="color: #fff;">PROGRAM</div>
+                        <div class="contact__info-card-value" style="color: #fff;">L–J: 09:00–21:00 | V: 09:00–19:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact__map-wrapper" style="flex: 1; min-height: 300px; border-radius: 12px; overflow: hidden;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2581.775365908014!2d26.11374767587518!3d44.43612467107574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff991ab37da1%3A0x2f934c67fd68d3db!2sEliance%20Dent!5e1!3m2!1sro!2sro!4v1771344738116!5m2!1sro!2sro" width="600" height="450" style="border:0; width:100%; height:100%;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+
+          <div class="contact__form-wrapper" style="background: #f7f7f6; padding: 3rem; border-radius: 16px;">
+            <h3 style="margin-bottom: 2rem; margin-top: 0; color: #0B0B0C;">Programează o vizită</h3>
+            <form class="contact__form">
+              <div class="contact__form-grid" style="grid-template-columns: 1fr; gap: 1.5rem;">
+                <div class="contact__form-group">
+                  <label class="contact__form-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #666; display: block; margin-bottom: 0.5rem;">NUME COMPLET</label>
+                  <input type="text" class="contact__form-input" required style="background: #fff; border: 1px solid #ddd; padding: 0.75rem 1rem; border-radius: 8px; width: 100%; color: #0B0B0C;">
+                </div>
+                <div class="contact__form-group">
+                  <label class="contact__form-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #666; display: block; margin-bottom: 0.5rem;">TELEFON</label>
+                  <input type="tel" class="contact__form-input" required style="background: #fff; border: 1px solid #ddd; padding: 0.75rem 1rem; border-radius: 8px; width: 100%; color: #0B0B0C;">
+                </div>
+                <div class="contact__form-group">
+                  <label class="contact__form-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #666; display: block; margin-bottom: 0.5rem;">SERVICIU DORIT</label>
+                  <select class="contact__form-select" style="background: #fff; border: 1px solid #ddd; padding: 0.75rem 1rem; border-radius: 8px; width: 100%; color: #0B0B0C;">
+                    <option>Consultație inițială</option>
+                    <option>Igienizare</option>
+                    <option>Durere / Urgență</option>
+                    <option>Estetică</option>
+                  </select>
+                </div>
+                <div class="contact__form-group">
+                    <label class="contact__form-label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #666; display: block; margin-bottom: 0.5rem;">MESAJ</label>
+                    <textarea rows="4" class="contact__form-textarea" style="background: #fff; border: 1px solid #ddd; padding: 0.75rem 1rem; border-radius: 8px; width: 100%; color: #0B0B0C;"></textarea>
+                  </div>
+              </div>
+              <div class="contact__form-actions" style="margin-top: 2rem;">
+                <button type="submit" class="btn btn--primary" style="width: 100%; background: #0B0B0C; color: #fff; padding: 1rem; border-radius: 8px; font-weight: 600;">Trimite cererea</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  
+  <footer class="footer footer--detailed" style="background: #0B0B0C; padding: 3.5rem 0 2rem; color: #fff;">
+    <div class="container footer__container footer__container--detailed">
+      <div class="footer__brand">
+        <div class="footer__brand-top">
+          <img class="footer__logo" src="assets/images/logo_footer.png" alt="Eliance Dent logo">
+          <div class="footer__brand-text"><span class="footer__brand-name">Eliance</span><span class="footer__brand-suffix">DENT</span></div>
+        </div>
+        <p class="footer__brand-desc">Clinicǎ dentară modernă în București. Tratament precis, comunicare clară și un spațiu în care te simți bine.</p>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <div class="footer__col-title">Navigare</div>
+          <a href="#top" class="footer__link">Acasă</a>
+          <a href="#servicii" class="footer__link">Servicii</a>
+          <a href="#preturi" class="footer__link">Prețuri</a>
+          <a href="#clinica" class="footer__link">Clinica</a>
+          <a href="#echipa" class="footer__link">Echipa</a>
+          <a href="#contact" class="footer__link">Contact</a>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__col-title">Contact</div>
+          <a class="footer__link" href="tel:+40749768848">0749 768 848</a>
+          <a class="footer__link" href="mailto:office@eliancedent.com">office@eliancedent.com</a>
+          <div class="footer__text">Str. Plantelor, Nr. 22, București</div>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__col-title">Program</div>
+          <div class="footer__text">L–J: 09:00–21:00</div>
+          <div class="footer__text">V: 09:00–19:00</div>
+          <a href="#contact" class="footer__link">Programează o vizită</a>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__col-title">Legal</div>
+          <a href="#" class="footer__link">Termeni & Condiții</a>
+          <a href="#" class="footer__link">Politica de confidențialitate</a>
+          <a href="#" class="footer__link">Cookies</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <div class="footer__copyright">© <span id="current-year">2024</span> Eliance Dent</div>
+      <div class="footer__poweredby">
+        <a class="footer__poweredby-link" href="https://sky.ro" target="_blank" rel="noopener noreferrer">
+          <span class="footer__poweredby-text">Crafted in the clouds by</span>
+          <img class="footer__poweredby-logo" src="assets/images/skyro.png" alt="sky.ro">
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+  <dialog id="team-modal">
+      <div class="modal-wrapper">
+          <div class="modal-image-container">
+              <img id="modal-img" src="" alt="">
+          </div>
+          <div class="modal-content">
+              <button class="close-modal-btn team-close" aria-label="Închide">✕</button>
+              <h3 id="modal-name" style="font-size: 2rem; margin-bottom: 0.5rem; color: #0B0B0C;"></h3>
+              <div id="modal-role" style="color: #C4A470; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;"></div>
+              <div id="modal-bio" style="color: #333; line-height: 1.7; font-size: 1rem;"></div>
+          </div>
+      </div>
+  </dialog>
+
+  <dialog id="gallery-modal">
+      <button class="close-modal-btn gallery-close" aria-label="Închide">✕</button>
+      <button class="gallery-nav-btn gallery-prev" aria-label="Imaginea anterioară">❮</button>
+      <img id="gallery-modal-img" src="" alt="">
+      <button class="gallery-nav-btn gallery-next" aria-label="Imaginea următoare">❯</button>
+  </dialog>
+
+  <script>
+    (function() {
+      // Data
+      const servicesData = [
+          { title: "Consultații", image: "assets/images/eliance/NED2902-2048x1363.jpg", bullets: ["evaluare completă", "radiografie digitală", "plan de tratament personalizat"] },
+          { title: "Profilaxie", image: "assets/images/eliance/NED2977-2-2048x1363.jpg", bullets: ["detartraj ultrasunete", "air-flow", "fluorizare", "igienizare profesională"] },
+          { title: "Obturații", image: "assets/images/eliance/NED2983-1-2048x1363.jpg", bullets: ["obturații estetice", "reconstrucții coronare", "materiale de ultimă generație"] },
+          { title: "Endodonție", image: "assets/images/eliance/NED2990-2048x1363.jpg", bullets: ["tratament la microscop", "salvarea dintelui", "fără durere"] },
+          { title: "Parodontologie", image: "assets/images/eliance/DSC_2210-1-2048x1365.jpg", bullets: ["tratament afecțiuni gingivale", "detartraj subgingival", "chirurgie parodontală"] },
+          { title: "Chirurgie", image: "assets/images/eliance/DSC_2210-1-2048x1365.jpg", bullets: ["extracții complexe", "chirurgie dento-alveolară", "rezecții apicale"] },
+          { title: "Implantologie", image: "assets/images/eliance/NED2902-2048x1363.jpg", bullets: ["implanturi premium", "chirurgie ghidată", "reconstrucție osoasă"] },
+          { title: "Protetică", image: "assets/images/eliance/NED2977-2-2048x1363.jpg", bullets: ["coroane ceramice", "fațete dentare", "lucrări protetice"] }
+      ];
+
+      // --- Updated Price Data based on your list ---
+      const priceData = {
+        "consultatii": [
+          { name: "Consultație și plan de tratament", price: "200 RON" },
+          { name: "Consultație de specialitate", price: "200 RON" },
+          { name: "Consultație și plan de tratament ortodontic", price: "300 RON" },
+          { name: "Consultație parodontologie", price: "250 RON" },
+          { name: "Consultație chirurgicală", price: "300 RON" },
+          { name: "Control postchirurgical", price: "200 RON" }
+        ],
+        "profilaxie": [
+          { name: "Igienizare completă (Detartraj, Airflow, Periaj, Fluorizare)", price: "400 RON" },
+          { name: "Laser pentru stomatologie - Albire", price: "1600 RON" },
+          { name: "Fațetă din compozit", price: "600 RON" },
+          { name: "Albire endodontică (internă) / dinte", price: "300 RON" },
+          { name: "Detartraj", price: "200 RON" },
+          { name: "Flux de aer (Airflow)", price: "200 RON" },
+          { name: "Periaj profesional", price: "160 RON" },
+          { name: "Fluorizare", price: "100 RON" }
+        ],
+        "obturatii": [
+          { name: "Obturație din compozit fotopolimerizabil ocluzală", price: "350 RON" },
+          { name: "Obturație din compozit fotopolimerizabil ocluzo-mezială", price: "380 RON" },
+          { name: "Restaurarea cavităților atipice complex", price: "550 RON" },
+          { name: "Obturație din compozit fotopolimerizabil ocluzo-distală", price: "380 RON" },
+          { name: "Obturație profundă din compozit fotopolimerizabil", price: "400 RON" },
+          { name: "Obturație de colet", price: "350 RON" },
+          { name: "Obturație MOD", price: "450 RON" },
+          { name: "Obturație glassionomer simplu", price: "250 RON" },
+          { name: "Complex de obturație glassionomer", price: "300 RON" }
+        ],
+        "endodontie": [
+          { name: "Tratament endodontic dinte monoradicular", price: "800 RON" },
+          { name: "Tratament endodontic dinte biradicular", price: "900 RON" },
+          { name: "Tratament endodontic molar", price: "1100 RON" },
+          { name: "Retratament endodontic cu dinți monoradiculari", price: "900 RON" },
+          { name: "Retratament endodontic cu dinți biradiculari", price: "1000 RON" },
+          { name: "Retratament endodontic molar", price: "1200 RON" },
+          { name: "Pivot din fibră de sticlă + adeziv", price: "470 RON" },
+          { name: "Îndepărtare pivot metalic", price: "400 RON" },
+          { name: "Refacere bont pretratament endodontic", price: "250 RON" },
+          { name: "Reconstrucție bont post tratament endodontic", price: "300 RON" }
+        ],
+        "parodontologie": [
+          { name: "Parodontometrie", price: "250 RON" },
+          { name: "Igienizare profundă subgingivală", price: "500 RON" },
+          { name: "Gingivectomie / dinte", price: "250 RON" },
+          { name: "Chiuretaj subgingival în câmp închis / arcadă", price: "1800 RON" },
+          { name: "Chiuretaj subgingival în câmp deschis / arcadă", price: "2200 RON" },
+          { name: "Frenectomie", price: "600 RON" },
+          { name: "Tratament periimplantitar", price: "600 RON" },
+          { name: "Sigilare pungi parodontale (< 4 dinți)", price: "400 RON" },
+          { name: "Sigilare pungi parodontale (> 4 dinți)", price: "600 RON" }
+        ],
+        "chirurgie": [
+          { name: "Extracție monoradiculară", price: "350 RON" },
+          { name: "Extracție pluriradiculară", price: "500 RON" },
+          { name: "Extracție molar de minte erupt", price: "550 RON" },
+          { name: "Extracție molar de minte inclus", price: "750 RON" },
+          { name: "Extracție molar de minte cu anchiloză", price: "1000 RON" },
+          { name: "Extracție molar de minte inclus în os în poziție oblică/orizontală", price: "1200 RON" },
+          { name: "Extracție molar de minte parțial erupt", price: "650 RON" },
+          { name: "Extracții dinți parodontotici", price: "250 RON" },
+          { name: "Extracție de rest radicular", price: "350 RON" },
+          { name: "Extracție alveoloplastică", price: "500 RON" },
+          { name: "Decapășunare molar de minte", price: "300 RON" }
+        ],
+        "implantologie": [
+          { name: "Implant dentar Neodent", price: "3500 RON" },
+          { name: "Implant dentar Straumann", price: "4500 RON" },
+          { name: "Sinus lift intern S (fără material)", price: "1000 RON" },
+          { name: "Sinus lift intern M (fără material)", price: "1500 RON" },
+          { name: "Sinus lift extern S (fără material)", price: "2000 RON" },
+          { name: "Sinus lift extern M (fără material)", price: "3000 RON" },
+          { name: "All on 4 Neodent (structură metalică, provizorie PMMA)", price: "de la 16000 RON" },
+          { name: "All on 6 Neodent (structură metalică, provizorie PMMA)", price: "de la 20000 RON" }
+        ],
+        "protetica": [
+          { name: "Coroană metalo-ceramică", price: "1400 RON" },
+          { name: "Coroană zirconiu", price: "2000 RON" },
+          { name: "Coroană ceramică integrală", price: "2350 RON" },
+          { name: "Coroană provizorie de lungă durată PMMA", price: "1000 RON" },
+          { name: "Pivot metalic/aliaj", price: "450 RON" },
+          { name: "Pivot zirconiu", price: "650 RON" },
+          { name: "Fațetă EMAX / dinte", price: "2500 RON" },
+          { name: "Coroană provizorie în cabinet", price: "220 RON" },
+          { name: "Coroană provizorie în laborator", price: "500 RON" },
+          { name: "Gutieră Bruxism", price: "480 RON" },
+          { name: "Lucrare definitivă All-on-X", price: "de la 18000 RON" },
+          { name: "Incrustație Ceramică / Overlay", price: "1750 RON" },
+          { name: "Proteză totală acrilică / arcadă", price: "2100 RON" },
+          { name: "Proteză elastică / arcadă", price: "2700 RON" }
+        ],
+        "pedodontie": [
+          { name: "Sigilare / dinte", price: "200 RON" },
+          { name: "Obturație glassionomer simplu", price: "250 RON" },
+          { name: "Complex de obturație glassionomer", price: "300 RON" },
+          { name: "Extracție dinte temporar cu anestezie", price: "200 RON" },
+          { name: "Tratament de canal copii Ca(OH)2", price: "200 RON" }
+        ],
+        "ortodontie": [
+          { name: "Aparat fix metalic clasic / arcadă", price: "3500 RON" },
+          { name: "Aparat fix metalic fizionomic / arcadă", price: "4200 RON" },
+          { name: "Aparat fix safir clasic / arcadă", price: "4800 RON" },
+          { name: "Gutiere contenție", price: "500 RON" },
+          { name: "Invisalign", price: "de la 13000 RON" }
+        ],
+        "laser": [
+          { name: "Tratament laser – herpes / ședință", price: "300 RON" },
+          { name: "Terapie laser – afte bucale / ședință", price: "300 RON" },
+          { name: "Chiuretaj laser – mai puțin de 4 dinți", price: "500 RON" },
+          { name: "Chiuretaj laser – mai mult de 4 dinți", price: "700 RON" },
+          { name: "Chiuretaj laser / arcadă", price: "1000 RON" },
+          { name: "Terapia durerii", price: "300 RON" },
+          { name: "Gingivectomie cu laser / dinte", price: "300 RON" },
+          { name: "Frenectomie", price: "600 RON" }
+        ]
+      };
+
+      // 1. Services Logic
+      function initServices() {
+        const listItems = document.querySelectorAll('.services__list-item');
+        const serviceImage = document.getElementById('service-image');
+        const serviceLabel = document.getElementById('service-label');
+        const serviceBullets = document.getElementById('service-bullets');
+        
+        // Mobile dropdown elements
+        const dropdownToggle = document.querySelector('.services__dropdown-toggle');
+        const dropdownMenu = document.querySelector('.services__dropdown-menu');
+        const dropdownLabel = document.getElementById('services-dropdown-label');
+        
+        // Initial render
+        updateServicePanel(0);
+
+        // Mobile dropdown toggle
+        if (dropdownToggle && dropdownMenu) {
+          dropdownToggle.addEventListener('click', () => {
+            dropdownToggle.classList.toggle('services__dropdown-toggle--active');
+            dropdownMenu.classList.toggle('services__dropdown-menu--open');
+            dropdownToggle.setAttribute('aria-expanded', 
+              dropdownMenu.classList.contains('services__dropdown-menu--open'));
+          });
+          
+          // Close dropdown when clicking outside
+          document.addEventListener('click', (e) => {
+            if (!dropdownToggle.contains(e.target) && !dropdownMenu.contains(e.target)) {
+              dropdownToggle.classList.remove('services__dropdown-toggle--active');
+              dropdownMenu.classList.remove('services__dropdown-menu--open');
+              dropdownToggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        listItems.forEach((item) => {
+          item.addEventListener('click', () => {
+             const index = parseInt(item.dataset.index);
+             // Remove active class from all
+             listItems.forEach(i => i.classList.remove('services__list-item--active'));
+             // Add to clicked
+             item.classList.add('services__list-item--active');
+             // Update data
+             updateServicePanel(index);
+             // Update mobile dropdown label and close menu
+             if (dropdownLabel) {
+               dropdownLabel.textContent = servicesData[index].title;
+             }
+             if (dropdownToggle && dropdownMenu) {
+               dropdownToggle.classList.remove('services__dropdown-toggle--active');
+               dropdownMenu.classList.remove('services__dropdown-menu--open');
+               dropdownToggle.setAttribute('aria-expanded', 'false');
+             }
+          });
+        });
+
+        function updateServicePanel(index) {
+            const data = servicesData[index];
+            if(!data) return;
+            
+            // Simple fade out/in effect
+            serviceImage.style.opacity = '0.5';
+            setTimeout(() => {
+                serviceImage.src = data.image;
+                serviceLabel.textContent = data.title;
+                serviceBullets.innerHTML = data.bullets.map(b => `<li>${b}</li>`).join('');
+                serviceImage.style.opacity = '1';
+            }, 200);
+        }
+      }
+
+      // 2. Price Table Logic
+      function initPriceTable() {
+        const tableBody = document.getElementById('price-table-body');
+
+        // Desktop list items
+        const listItems = document.querySelectorAll('.prices__list-item');
+
+        // Mobile dropdown elements
+        const dropdownToggle = document.querySelector('.prices__dropdown-toggle');
+        const dropdownMenu = document.querySelector('.prices__dropdown-menu');
+        const dropdownLabel = document.getElementById('prices-dropdown-label');
+        const dropdownItems = document.querySelectorAll('.prices__dropdown-item');
+
+        // Category labels for dropdown
+        const categoryLabels = {
+          'consultatii': 'Consultații',
+          'profilaxie': 'Profilaxie',
+          'obturatii': 'Obturații',
+          'endodontie': 'Endodonție',
+          'parodontologie': 'Parodontologie',
+          'chirurgie': 'Chirurgie',
+          'implantologie': 'Implantologie',
+          'protetica': 'Protetică',
+          'pedodontie': 'Pedodonție',
+          'ortodontie': 'Ortodonție',
+          'laser': 'Laser'
+        };
+
+        function setActiveCategory(cat) {
+          // Desktop list active state
+          listItems.forEach(btn => {
+            const isActive = btn.dataset.tab === cat;
+            btn.classList.toggle('prices__list-item--active', isActive);
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          });
+
+          // Mobile dropdown items active state
+          dropdownItems.forEach(item => {
+            item.classList.toggle('prices__dropdown-item--active', item.dataset.tab === cat);
+          });
+
+          // Dropdown label
+          if (dropdownLabel) dropdownLabel.textContent = categoryLabels[cat] || cat;
+
+          render(cat);
+        }
+
+        function render(cat) {
+          if (!tableBody) return;
+          const items = priceData[cat] || [];
+          if (items.length === 0) {
+            tableBody.innerHTML = '<div style="padding:1rem;">Selectați o categorie pentru a vedea prețurile.</div>';
+            return;
+          }
+          tableBody.innerHTML = items.map(item => `
+            <div class="prices__table-row" style="display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid #eee; color: #0B0B0C;">
+              <div>${item.name}</div>
+              <div style="font-weight: bold; white-space: nowrap; margin-left: 1rem; color: #0B0B0C;">${item.price}</div>
+            </div>`).join('');
+        }
+
+        // Initial load
+        setActiveCategory('consultatii');
+
+        // Mobile dropdown toggle
+        if (dropdownToggle && dropdownMenu) {
+          dropdownToggle.addEventListener('click', () => {
+            dropdownToggle.classList.toggle('prices__dropdown-toggle--active');
+            dropdownMenu.classList.toggle('prices__dropdown-menu--open');
+            dropdownToggle.setAttribute('aria-expanded',
+              dropdownMenu.classList.contains('prices__dropdown-menu--open'));
+          });
+
+          // Close dropdown when clicking outside
+          document.addEventListener('click', (e) => {
+            if (!dropdownToggle.contains(e.target) && !dropdownMenu.contains(e.target)) {
+              dropdownToggle.classList.remove('prices__dropdown-toggle--active');
+              dropdownMenu.classList.remove('prices__dropdown-menu--open');
+              dropdownToggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        // Mobile dropdown items click handler
+        dropdownItems.forEach(item => {
+          item.addEventListener('click', () => {
+            const cat = item.dataset.tab;
+
+            // Close dropdown
+            if (dropdownToggle && dropdownMenu) {
+              dropdownToggle.classList.remove('prices__dropdown-toggle--active');
+              dropdownMenu.classList.remove('prices__dropdown-menu--open');
+              dropdownToggle.setAttribute('aria-expanded', 'false');
+            }
+
+            setActiveCategory(cat);
+          });
+        });
+
+        // Desktop list click handlers
+        listItems.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cat = btn.dataset.tab;
+            setActiveCategory(cat);
+          });
+        });
+      }
+
+      // 3. Modals Logic (Team & Gallery with Scroll)
+      function initModals() {
+          // --- Team Modal ---
+          const teamModal = document.getElementById('team-modal');
+          const teamCards = document.querySelectorAll('.team-card');
+          const teamClose = document.querySelector('.team-close');
+          
+          const tImg = document.getElementById('modal-img');
+          const tName = document.getElementById('modal-name');
+          const tRole = document.getElementById('modal-role');
+          const tBio = document.getElementById('modal-bio');
+
+          teamCards.forEach(card => {
+              card.addEventListener('click', () => {
+                  tName.textContent = card.dataset.name;
+                  tRole.textContent = card.dataset.role;
+                  tBio.textContent = card.dataset.bio;
+                  tImg.src = card.dataset.image || ''; // Handle empty images
+                  teamModal.showModal();
+                  document.body.style.overflow = 'hidden';
+              });
+          });
+
+          const closeTeamModal = () => {
+              teamModal.close();
+              document.body.style.overflow = '';
+          };
+          teamClose.addEventListener('click', closeTeamModal);
+          teamModal.addEventListener('click', (e) => {
+              if (e.target === teamModal) closeTeamModal();
+          });
+
+          // --- Gallery Modal with Next/Prev ---
+          const galleryModal = document.getElementById('gallery-modal');
+          // Select all gallery images to build the list
+          const galleryImages = Array.from(document.querySelectorAll('.gallery__item img'));
+          const galleryClose = document.querySelector('.gallery-close');
+          const gImg = document.getElementById('gallery-modal-img');
+          const prevBtn = document.querySelector('.gallery-prev');
+          const nextBtn = document.querySelector('.gallery-next');
+
+          let currentImageIndex = 0;
+
+          function showGalleryImage(index) {
+              // Wrap around logic
+              if (index < 0) index = galleryImages.length - 1;
+              if (index >= galleryImages.length) index = 0;
+              
+              currentImageIndex = index;
+              gImg.src = galleryImages[index].src;
+          }
+
+          // Open Modal on click
+          galleryImages.forEach((img, index) => {
+              img.parentElement.addEventListener('click', () => {
+                  showGalleryImage(index);
+                  galleryModal.showModal();
+                  document.body.style.overflow = 'hidden';
+              });
+          });
+
+          // Navigation Click Handlers
+          prevBtn.addEventListener('click', (e) => {
+              e.stopPropagation(); // Prevent closing modal
+              showGalleryImage(currentImageIndex - 1);
+          });
+          
+          nextBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              showGalleryImage(currentImageIndex + 1);
+          });
+
+          // Keyboard Navigation
+          document.addEventListener('keydown', (e) => {
+              if (galleryModal.open) {
+                  if (e.key === 'ArrowLeft') showGalleryImage(currentImageIndex - 1);
+                  if (e.key === 'ArrowRight') showGalleryImage(currentImageIndex + 1);
+                  if (e.key === 'Escape') closeGalleryModal();
+              }
+          });
+
+          const closeGalleryModal = () => {
+              galleryModal.close();
+              document.body.style.overflow = '';
+          };
+
+          galleryClose.addEventListener('click', closeGalleryModal);
+          galleryModal.addEventListener('click', (e) => {
+              // Close if clicking the backdrop (not the image or buttons)
+              if (e.target === galleryModal) closeGalleryModal();
+          });
+      }
+
+      // 4. Mobile Menu Logic
+      function initMobileMenu() {
+          const menuToggle = document.querySelector('.header__menu-toggle');
+          const mobileMenu = document.querySelector('.mobile-menu');
+          const overlay = document.querySelector('.mobile-menu-overlay');
+          const menuLinks = document.querySelectorAll('.mobile-menu__nav-link');
+
+          if (!menuToggle || !mobileMenu) return;
+
+          function openMenu() {
+              menuToggle.classList.add('header__menu-toggle--active');
+              menuToggle.setAttribute('aria-expanded', 'true');
+              mobileMenu.classList.add('mobile-menu--open');
+              if (overlay) overlay.classList.add('mobile-menu-overlay--visible');
+              document.body.style.overflow = 'hidden';
+          }
+
+          function closeMenu() {
+              menuToggle.classList.remove('header__menu-toggle--active');
+              menuToggle.setAttribute('aria-expanded', 'false');
+              mobileMenu.classList.remove('mobile-menu--open');
+              if (overlay) overlay.classList.remove('mobile-menu-overlay--visible');
+              document.body.style.overflow = '';
+          }
+
+          menuToggle.addEventListener('click', () => {
+              if (mobileMenu.classList.contains('mobile-menu--open')) {
+                  closeMenu();
+              } else {
+                  openMenu();
+              }
+          });
+
+          if (overlay) {
+              overlay.addEventListener('click', closeMenu);
+          }
+
+          menuLinks.forEach(link => {
+              link.addEventListener('click', closeMenu);
+          });
+
+          // Close on escape key
+          document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape' && mobileMenu.classList.contains('mobile-menu--open')) {
+                  closeMenu();
+              }
+          });
+
+          // Close on window resize (if switching to desktop)
+          window.addEventListener('resize', () => {
+              if (window.innerWidth >= 768 && mobileMenu.classList.contains('mobile-menu--open')) {
+                  closeMenu();
+              }
+          });
+      }
+
+      function initTeamCarouselMobile() {
+        const grid = document.querySelector('.team__grid');
+        const dotsWrap = document.querySelector('.team-carousel__dots');
+        if (!grid || !dotsWrap) return;
+
+        const mq = window.matchMedia('(max-width: 600px)');
+        let dots = [];
+
+        function cleanup() {
+          dotsWrap.innerHTML = '';
+          dotsWrap.hidden = true;
+          dots = [];
+          grid.removeEventListener('scroll', onScroll);
+        }
+
+        function getActiveIndex() {
+          const cards = Array.from(grid.querySelectorAll('.team-card'));
+          if (!cards.length) return 0;
+          const left = grid.scrollLeft;
+          let best = 0;
+          let bestDist = Infinity;
+          cards.forEach((c, i) => {
+            const dist = Math.abs(c.offsetLeft - left);
+            if (dist < bestDist) { bestDist = dist; best = i; }
+          });
+          return best;
+        }
+
+        function setActiveDot(i) {
+          dots.forEach((d, idx) => d.classList.toggle('team-carousel__dot--active', idx === i));
+        }
+
+        let raf = null;
+        function onScroll() {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = null;
+            setActiveDot(getActiveIndex());
+          });
+        }
+
+        function setup() {
+          cleanup();
+          if (!mq.matches) return;
+
+          const cards = Array.from(grid.querySelectorAll('.team-card'));
+          if (cards.length <= 1) return;
+
+          dotsWrap.hidden = false;
+
+          dots = cards.map((card, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'team-carousel__dot' + (i === 0 ? ' team-carousel__dot--active' : '');
+            b.setAttribute('aria-label', `Medic ${i + 1}`);
+            b.addEventListener('click', () => {
+              grid.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+            });
+            dotsWrap.appendChild(b);
+            return b;
+          });
+
+          grid.addEventListener('scroll', onScroll, { passive: true });
+          setActiveDot(getActiveIndex());
+        }
+
+        mq.addEventListener ? mq.addEventListener('change', setup) : mq.addListener(setup);
+        window.addEventListener('resize', setup);
+        setup();
+      }
+
+      // Init all
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        initServices();
+        initPriceTable();
+        initModals();
+        initMobileMenu();
+        initTeamCarouselMobile();
+      });
+
+    })();
+  </script>
+
+  <!-- WhatsApp Floating Button -->
+  <a 
+    href="https://wa.me/40720088880" 
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="floating-whatsapp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+</body>
+</html>
