@@ -1427,6 +1427,47 @@
   margin-top: var(--space-6);
 }
 
+/* Prices Header with Service Buttons */
+.prices__header {
+  margin-bottom: var(--space-6);
+}
+
+.prices__service-buttons {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.prices__service-btn {
+  padding: 0.625rem 1.25rem;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.prices__service-btn:hover {
+  background: #f5f5f5;
+  border-color: #ddd;
+}
+
+.prices__service-btn--active {
+  background: #0B0B0C;
+  border-color: #0B0B0C;
+  color: #fff;
+}
+
+/* Mobile Dropdown */
+.prices__mobile-dropdown {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
 /* Old price card styles */
 .prices__grid {
   display: grid;

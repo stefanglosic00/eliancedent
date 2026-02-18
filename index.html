@@ -927,73 +927,47 @@
 
     <section class="prices section section--alt" id="preturi">
       <div class="container">
-        <div class="prices__header-flex">
-          <div>
-            <span class="prices__label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666;">TARIFE</span>
-            <h2 class="prices__title" style="font-size: 2rem; color: #0B0B0C; margin-top: 0.5rem;">Listă completă de servicii.</h2>
+        <div class="prices__header">
+          <span class="prices__label" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: #666;">TARIFE</span>
+          <h2 class="prices__title" style="font-size: 2rem; color: #0B0B0C; margin-top: 0.5rem;">Listă completă de servicii.</h2>
+          
+          <!-- Desktop Service Buttons (below title) -->
+          <div class="prices__service-buttons">
+            <button class="prices__service-btn prices__service-btn--active" data-tab="consultatii">Consultații</button>
+            <button class="prices__service-btn" data-tab="profilaxie">Profilaxie</button>
+            <button class="prices__service-btn" data-tab="obturatii">Obturații</button>
+            <button class="prices__service-btn" data-tab="endodontie">Endodonție</button>
+            <button class="prices__service-btn" data-tab="parodontologie">Parodontologie</button>
+            <button class="prices__service-btn" data-tab="chirurgie">Chirurgie</button>
+            <button class="prices__service-btn" data-tab="implantologie">Implantologie</button>
+            <button class="prices__service-btn" data-tab="protetica">Protetică</button>
+            <button class="prices__service-btn" data-tab="pedodontie">Pedodonție</button>
+            <button class="prices__service-btn" data-tab="ortodontie">Ortodonție</button>
+            <button class="prices__service-btn" data-tab="laser">Laser</button>
           </div>
         </div>
 
-        <div class="prices__grid">
-          <div class="prices__list" role="tablist" aria-label="Categorii tarife">
-            <!-- Mobile Dropdown Toggle -->
-            <button class="prices__dropdown-toggle" aria-expanded="false">
-              <span id="prices-dropdown-label">Consultații</span>
-            </button>
-            <!-- Mobile Dropdown Menu -->
-            <div class="prices__dropdown-menu">
-              <button class="prices__dropdown-item prices__dropdown-item--active" data-tab="consultatii">Consultații</button>
-              <button class="prices__dropdown-item" data-tab="profilaxie">Profilaxie</button>
-              <button class="prices__dropdown-item" data-tab="obturatii">Obturații</button>
-              <button class="prices__dropdown-item" data-tab="endodontie">Endodonție</button>
-              <button class="prices__dropdown-item" data-tab="parodontologie">Parodontologie</button>
-              <button class="prices__dropdown-item" data-tab="chirurgie">Chirurgie</button>
-              <button class="prices__dropdown-item" data-tab="implantologie">Implantologie</button>
-              <button class="prices__dropdown-item" data-tab="protetica">Protetică</button>
-              <button class="prices__dropdown-item" data-tab="pedodontie">Pedodonție</button>
-              <button class="prices__dropdown-item" data-tab="ortodontie">Ortodonție</button>
-              <button class="prices__dropdown-item" data-tab="laser">Laser</button>
-            </div>
-
-            <!-- Desktop List Items (sticky like services) -->
-            <div class="prices__desktop-list">
-              <button class="prices__list-item prices__list-item--active" role="tab" aria-selected="true" data-tab="consultatii">
-                <div class="prices__item-header"><div class="prices__item-title">Consultații</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="profilaxie">
-                <div class="prices__item-header"><div class="prices__item-title">Profilaxie</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="obturatii">
-                <div class="prices__item-header"><div class="prices__item-title">Obturații</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="endodontie">
-                <div class="prices__item-header"><div class="prices__item-title">Endodonție</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="parodontologie">
-                <div class="prices__item-header"><div class="prices__item-title">Parodontologie</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="chirurgie">
-                <div class="prices__item-header"><div class="prices__item-title">Chirurgie</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="implantologie">
-                <div class="prices__item-header"><div class="prices__item-title">Implantologie</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="protetica">
-                <div class="prices__item-header"><div class="prices__item-title">Protetică</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="pedodontie">
-                <div class="prices__item-header"><div class="prices__item-title">Pedodonție</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="ortodontie">
-                <div class="prices__item-header"><div class="prices__item-title">Ortodonție</div><span class="prices__item-icon">→</span></div>
-              </button>
-              <button class="prices__list-item" role="tab" aria-selected="false" data-tab="laser">
-                <div class="prices__item-header"><div class="prices__item-title">Laser</div><span class="prices__item-icon">→</span></div>
-              </button>
-            </div>
+        <!-- Mobile Dropdown -->
+        <div class="prices__mobile-dropdown">
+          <button class="prices__dropdown-toggle" aria-expanded="false">
+            <span id="prices-dropdown-label">Consultații</span>
+          </button>
+          <div class="prices__dropdown-menu">
+            <button class="prices__dropdown-item prices__dropdown-item--active" data-tab="consultatii">Consultații</button>
+            <button class="prices__dropdown-item" data-tab="profilaxie">Profilaxie</button>
+            <button class="prices__dropdown-item" data-tab="obturatii">Obturații</button>
+            <button class="prices__dropdown-item" data-tab="endodontie">Endodonție</button>
+            <button class="prices__dropdown-item" data-tab="parodontologie">Parodontologie</button>
+            <button class="prices__dropdown-item" data-tab="chirurgie">Chirurgie</button>
+            <button class="prices__dropdown-item" data-tab="implantologie">Implantologie</button>
+            <button class="prices__dropdown-item" data-tab="protetica">Protetică</button>
+            <button class="prices__dropdown-item" data-tab="pedodontie">Pedodonție</button>
+            <button class="prices__dropdown-item" data-tab="ortodontie">Ortodonție</button>
+            <button class="prices__dropdown-item" data-tab="laser">Laser</button>
           </div>
+        </div>
 
-          <div class="prices__table" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eee;">
+        <div class="prices__table" style="background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eee;">
             <div class="prices__table-header" style="display: flex; justify-content: space-between; padding: 1rem 1.5rem; background: #f9f9f9; border-bottom: 1px solid #eee; font-weight: 600; color: #0B0B0C;">
               <div>SERVICIU</div>
               <div class="prices__table-header-price">PREȚ</div>
@@ -1365,8 +1339,8 @@
       function initPriceTable() {
         const tableBody = document.getElementById('price-table-body');
 
-        // Desktop list items
-        const listItems = document.querySelectorAll('.prices__list-item');
+        // Desktop service buttons
+        const serviceButtons = document.querySelectorAll('.prices__service-btn');
 
         // Mobile dropdown elements
         const dropdownToggle = document.querySelector('.prices__dropdown-toggle');
@@ -1390,11 +1364,9 @@
         };
 
         function setActiveCategory(cat) {
-          // Desktop list active state
-          listItems.forEach(btn => {
-            const isActive = btn.dataset.tab === cat;
-            btn.classList.toggle('prices__list-item--active', isActive);
-            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          // Desktop service buttons active state
+          serviceButtons.forEach(btn => {
+            btn.classList.toggle('prices__service-btn--active', btn.dataset.tab === cat);
           });
 
           // Mobile dropdown items active state
@@ -1460,8 +1432,8 @@
           });
         });
 
-        // Desktop list click handlers
-        listItems.forEach(btn => {
+        // Desktop service buttons click handlers
+        serviceButtons.forEach(btn => {
           btn.addEventListener('click', () => {
             const cat = btn.dataset.tab;
             setActiveCategory(cat);

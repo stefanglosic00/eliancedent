@@ -707,6 +707,11 @@
     position: relative;
   }
 
+  /* Show mobile dropdown on mobile only */
+  .prices__mobile-dropdown {
+    display: block;
+  }
+
   .prices__dropdown-toggle {
     display: flex;
     justify-content: space-between;
@@ -806,9 +811,13 @@
 @media (min-width: 768px) {
   .services__dropdown-toggle,
   .services__dropdown-menu,
-  .prices__dropdown-toggle,
-  .prices__dropdown-menu {
+  .prices__mobile-dropdown {
     display: none !important;
+  }
+  
+  /* Show service buttons on desktop */
+  .prices__service-buttons {
+    display: flex;
   }
 }
 
